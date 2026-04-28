@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Analyse — HospitAI</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand"><div class="nav-brand-mark">H</div>HospitAI</div>
+  <div class="nav-links">
+    <a href="../index.html" class="nav-link">Home</a>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+    <a href="hotels.html" class="nav-link">Hotels</a>
+    <a href="analyse.html" class="nav-link active">Analyse</a>
+    <a href="about.html" class="nav-link">About</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <div class="section-label">Custom hotel analysis</div>
+    <h1 class="section-title">Run AI analysis</h1>
+    <p class="section-sub">Enter your hotel's data to get real-time AI predictions across all three pillars.</p>
+  </div>
+
+  <!-- Form -->
+  <div id="formWrap" style="max-width:760px">
+    <div class="form-section">
+      <div class="form-section-title"><span>1</span>Hotel profile</div>
+      <div class="frow c2">
+        <div class="field"><label>Hotel name</label><input id="hotelName" placeholder="e.g. Grand Mahal Resort"/></div>
+        <div class="field"><label>Hotel type</label>
+          <select id="hotelType"><option>Luxury 5-star</option><option>Business hotel</option><option>Budget/Economy</option><option>Boutique hotel</option><option>Resort/Leisure</option><option>Heritage hotel</option></select>
+        </div>
+      </div>
+      <div class="frow c3">
+        <div class="field"><label>Total rooms</label><input id="rooms" type="number" placeholder="120"/></div>
+        <div class="field"><label>Avg occupancy (%)</label><input id="occupancy" type="number" placeholder="72"/></div>
+        <div class="field"><label>Avg guest rating (1–5)</label><input id="rating" type="number" placeholder="4.2" step="0.1"/></div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title"><span>2</span>Customer experience</div>
+      <div class="frow c2">
+        <div class="field"><label>Complaints last month</label><input id="complaints" type="number" placeholder="14"/></div>
+        <div class="field"><label>Avg response time (mins)</label><input id="responseTime" type="number" placeholder="18"/></div>
+      </div>
+      <div class="field"><label>Sample guest review</label>
+        <textarea id="review" placeholder="Paste any real guest review here…"></textarea>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title"><span>3</span>Sustainability</div>
+      <div class="frow c3">
+        <div class="field"><label>Monthly energy (kWh)</label><input id="energy" type="number" placeholder="45000"/></div>
+        <div class="field"><label>Water per room/day (L)</label><input id="water" type="number" placeholder="320"/></div>
+        <div class="field"><label>Monthly waste (kg)</label><input id="waste" type="number" placeholder="1200"/></div>
+      </div>
+      <div class="frow c2">
+        <div class="field"><label>Recycling program</label>
+          <select id="recycling"><option>Yes — active</option><option>Partial</option><option>No</option></select>
+        </div>
+        <div class="field"><label>Renewable energy</label>
+          <select id="renewable"><option>Yes — solar/wind</option><option>Partial</option><option>No</option></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title"><span>4</span>Data security</div>
+      <div class="frow c3">
+        <div class="field"><label>Failed logins (30 days)</label><input id="logins" type="number" placeholder="87"/></div>
+        <div class="field"><label>Staff with data access</label><input id="staff" type="number" placeholder="45"/></div>
+        <div class="field"><label>Last audit (months ago)</label><input id="audit" type="number" placeholder="8"/></div>
+      </div>
+      <div class="frow c2">
+        <div class="field"><label>Data encryption</label>
+          <select id="encryption"><option>Yes — full</option><option>Partial</option><option>No</option></select>
+        </div>
+        <div class="field"><label>GDPR compliance</label>
+          <select id="gdpr"><option>Fully compliant</option><option>In progress</option><option>Non-compliant</option></select>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-analyse" onclick="handleAnalyse()">Run AI analysis →</button>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-wrap" id="loadingWrap">
+    <div class="loading-ring"></div>
+    <div class="loading-msg" id="loadingMsg">Running AI analysis…</div>
+  </div>
+
+  <!-- Results -->
+  <div class="results-wrap" id="resultsWrap" style="max-width:900px">
+    <div class="results-hotel" id="rHotel">Results</div>
+    <div class="results-meta" id="rMeta"></div>
+
+    <div class="scores-row">
+      <div class="score-card cx">
+        <div class="score-pillar">Customer experience</div>
+        <div class="score-big" id="rCxNum">—</div>
+        <span class="badge" id="rCxBadge">—</span>
+        <p style="font-size:12px;color:var(--muted);margin:6px 0 8px" id="rCxSum"></p>
+        <div class="score-track"><div class="score-fill" id="rCxBar" style="width:0%"></div></div>
+        <div style="font-size:11px;color:var(--muted2);margin-top:4px">out of 100</div>
+      </div>
+      <div class="score-card sus">
+        <div class="score-pillar">Sustainability index</div>
+        <div class="score-big" id="rSusNum">—</div>
+        <span class="badge" id="rSusBadge">—</span>
+        <p style="font-size:12px;color:var(--muted);margin:6px 0 8px" id="rSusSum"></p>
+        <div class="score-track"><div class="score-fill" id="rSusBar" style="width:0%"></div></div>
+        <div style="font-size:11px;color:var(--muted2);margin-top:4px">out of 100</div>
+      </div>
+      <div class="score-card sec">
+        <div class="score-pillar">Data breach risk</div>
+        <div class="score-big" id="rSecNum">—</div>
+        <span class="badge" id="rSecBadge">—</span>
+        <p style="font-size:12px;color:var(--muted);margin:6px 0 8px" id="rSecSum"></p>
+        <div class="score-track"><div class="score-fill" id="rSecBar" style="width:0%"></div></div>
+        <div style="font-size:11px;color:var(--muted2);margin-top:4px">risk score</div>
+      </div>
+    </div>
+
+    <div class="analysis-grid">
+      <div class="analysis-card">
+        <div class="analysis-title">Customer experience analysis</div>
+        <div class="analysis-text" id="rCxText"></div>
+      </div>
+      <div class="analysis-card">
+        <div class="analysis-title">Sustainability analysis</div>
+        <div class="analysis-text" id="rSusText"></div>
+      </div>
+      <div class="analysis-card">
+        <div class="analysis-title">Data security analysis</div>
+        <div class="analysis-text" id="rSecText"></div>
+      </div>
+      <div class="analysis-card">
+        <div class="analysis-title">Overall assessment</div>
+        <div class="analysis-text" id="rOverall"></div>
+        <div style="margin-top:1rem">
+          <span style="font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase">Grade — </span>
+          <span class="badge" id="rGradeBadge" style="font-size:14px;font-weight:700"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="analysis-card full" style="margin-bottom:2rem">
+      <div class="analysis-title">AI recommendations</div>
+      <div id="rRecos"></div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-bottom:3rem">
+      <button class="btn-ghost" onclick="resetForm()" style="font-size:13px;padding:10px 20px">Analyse another hotel</button>
+      <a href="dashboard.html" class="btn-primary" style="font-size:13px;padding:10px 20px">View dashboard →</a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">HospitAI — SPM Project © 2024 — Designing an AI Framework in Hospitality</footer>
+
+<script src="../js/ai.js"></script>
+<script>
+const MSGS = ['Analysing customer sentiment…','Evaluating sustainability…','Assessing security risks…','Generating predictions…'];
+let msgIdx = 0, msgTimer;
+
+function getVal(id){ const el=document.getElementById(id); return el?el.value.trim():''; }
+
+async function handleAnalyse() {
+  const formData = {
+    hotelName: getVal('hotelName')||'My Hotel',
+    hotelType: getVal('hotelType'),
+    rooms: getVal('rooms')||'N/A',
+    occupancy: getVal('occupancy')||'N/A',
+    rating: getVal('rating')||'N/A',
+    complaints: getVal('complaints')||'N/A',
+    responseTime: getVal('responseTime')||'N/A',
+    review: getVal('review')||'No review provided',
+    energy: getVal('energy')||'N/A',
+    water: getVal('water')||'N/A',
+    waste: getVal('waste')||'N/A',
+    recycling: getVal('recycling'),
+    renewable: getVal('renewable'),
+    logins: getVal('logins')||'N/A',
+    staff: getVal('staff')||'N/A',
+    audit: getVal('audit')||'N/A',
+    encryption: getVal('encryption'),
+    gdpr: getVal('gdpr'),
+  };
+
+  document.getElementById('formWrap').style.display='none';
+  document.getElementById('loadingWrap').classList.add('show');
+  document.getElementById('resultsWrap').classList.remove('show');
+
+  msgIdx=0;
+  msgTimer = setInterval(()=>{ document.getElementById('loadingMsg').textContent=MSGS[msgIdx++%MSGS.length]; },1800);
+
+  try {
+    const r = await analyseCustomHotel(formData);
+    clearInterval(msgTimer);
+    saveToHistory(formData.hotelName, r);
+    renderResults(formData, r);
+  } catch(err) {
+    clearInterval(msgTimer);
+    alert('Analysis failed: '+err.message);
+    resetForm();
+  } finally {
+    document.getElementById('loadingWrap').classList.remove('show');
+  }
+}
+
+function renderResults(fd, r) {
+  document.getElementById('rHotel').textContent = 'Results — '+fd.hotelName;
+  document.getElementById('rMeta').textContent = fd.hotelType+' · '+fd.rooms+' rooms · '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+
+  setScore('rCx', r.cx_score, r.cx_level, r.cx_summary, false);
+  setScore('rSus', r.sus_score, r.sus_level, r.sus_summary, false);
+  setSecScore(r.sec_score, r.sec_risk, r.sec_summary);
+
+  document.getElementById('rCxText').textContent  = r.cx_analysis;
+  document.getElementById('rSusText').textContent = r.sus_analysis;
+  document.getElementById('rSecText').textContent = r.sec_analysis;
+  document.getElementById('rOverall').textContent = r.overall_summary;
+
+  const gb = document.getElementById('rGradeBadge');
+  gb.textContent=r.overall_grade; gb.className='badge '+badgeClass(r.overall_grade);
+
+  const recos = document.getElementById('rRecos');
+  if(Array.isArray(r.recommendations)){
+    recos.innerHTML = r.recommendations.map((rec,i)=>`<div class="reco-item"><span class="reco-num">${i+1}.</span><span>${rec}</span></div>`).join('');
+  } else {
+    recos.innerHTML = `<div class="analysis-text">${String(r.recommendations).replace(/\n/g,'<br>')}</div>`;
+  }
+
+  document.getElementById('resultsWrap').classList.add('show');
+  document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});
+}
+
+function setScore(pre, score, level, summary, isRisk) {
+  document.getElementById(pre+'Num').textContent = score;
+  const b = document.getElementById(pre+'Badge');
+  b.textContent=level; b.className='badge '+badgeClass(level);
+  if(document.getElementById(pre+'Sum')) document.getElementById(pre+'Sum').textContent=summary||'';
+  setTimeout(()=>{
+    const bar=document.getElementById(pre+'Bar');
+    bar.style.width=score+'%'; bar.className='score-fill '+barClass(score,isRisk);
+  },120);
+}
+
+function setSecScore(score, risk, summary) {
+  document.getElementById('rSecNum').textContent = risk;
+  const b=document.getElementById('rSecBadge');
+  b.textContent=score+'/100 risk'; b.className='badge '+badgeClass(risk);
+  if(document.getElementById('rSecSum')) document.getElementById('rSecSum').textContent=summary||'';
+  setTimeout(()=>{
+    const bar=document.getElementById('rSecBar');
+    bar.style.width=score+'%'; bar.className='score-fill '+barClass(score,true);
+  },120);
+}
+
+function resetForm() {
+  document.getElementById('resultsWrap').classList.remove('show');
+  document.getElementById('formWrap').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

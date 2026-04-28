@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>HospitAI — AI Framework for Hospitality</title>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand"><div class="nav-brand-mark">H</div>HospitAI</div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link active">Home</a>
+    <a href="pages/dashboard.html" class="nav-link">Dashboard</a>
+    <a href="pages/hotels.html" class="nav-link">Hotels</a>
+    <a href="pages/analyse.html" class="nav-link">Analyse</a>
+    <a href="pages/about.html" class="nav-link">About</a>
+  </div>
+  <a href="pages/analyse.html" class="nav-cta">Run analysis</a>
+</nav>
+
+<section class="hero container">
+  <div>
+    <div class="hero-eyebrow">SPM Research Project 2024</div>
+    <h1 class="hero-title">AI Framework<br/>for <em>Hospitality</em></h1>
+    <p class="hero-desc">Enhancing customer experience, promoting sustainability, and mitigating data breaches — powered by real hotel review data and AI.</p>
+    <div class="hero-actions">
+      <a href="pages/dashboard.html" class="btn-primary">View dashboard →</a>
+      <a href="pages/hotels.html" class="btn-ghost">Explore 570 hotels</a>
+    </div>
+  </div>
+  <div class="hero-stats" id="heroStats">
+    <div class="hero-stat-card">
+      <div><div class="hero-stat-label">Total hotels</div><div class="hero-stat-val" id="hs1">—</div></div>
+      <div class="hero-stat-icon" style="background:#F5EDD8;font-size:20px;">🏨</div>
+    </div>
+    <div class="hero-stat-card">
+      <div><div class="hero-stat-label">Total reviews</div><div class="hero-stat-val" id="hs2">—</div></div>
+      <div class="hero-stat-icon" style="background:#E0F0EC;font-size:20px;">⭐</div>
+    </div>
+    <div class="hero-stat-card">
+      <div><div class="hero-stat-label">Avg rating</div><div class="hero-stat-val" id="hs3">—</div></div>
+      <div class="hero-stat-icon" style="background:#FDECEA;font-size:20px;">📊</div>
+    </div>
+  </div>
+</section>
+
+<!-- Pillars -->
+<section style="background:var(--ink);margin-top:3rem;padding:4rem 0;">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem">Three pillars</div>
+      <h2 style="font-family:var(--font-display);font-size:2.2rem;font-weight:700;color:var(--paper);line-height:1.2">The AI framework</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem">
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:2rem;border-top:3px solid #2563EB">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;color:#93C5FD;margin-bottom:1rem">01 — Customer Experience</div>
+        <p style="font-size:14px;color:rgba(246,244,239,0.65);line-height:1.7;margin-bottom:1.25rem">AI-driven sentiment analysis on real guest reviews, complaint tracking, and satisfaction scoring.</p>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;color:rgba(246,244,239,0.5)">→ Sentiment analysis</div>
+          <div style="font-size:12px;color:rgba(246,244,239,0.5)">→ CX score (0–100)</div>
+          <div style="font-size:12px;color:rgba(246,244,239,0.5)">→ Improvement tips</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:2rem;border-top:3px solid var(--teal)">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;color:#6EE7B7;margin-bottom:1rem">02 — Sustainability</div>
+        <p style="font-size:14px;color:rgba(246,244,239,0.65);line-height:1.7;margin-bottom:1.25rem">Predict energy efficiency, water usage patterns, waste reduction opportunities from operational data.</p>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;color:rgba(246,244,239,0.5)">→ Sustainability index</div>
+          <div style="font-size:12px;color:rgba(246,244,239,0.5)">→ Carbon footprint</div>
+          <div style="font-size:12px;color:rgba(246,244,239,0.5)">→ Green certif. readiness</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:2rem;border-top:3px solid var(--red)">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;color:#FCA5A5;margin-bottom:1rem">03 — Data Breach Prevention</div>
+        <p style="font-size:14px;color:rgba(246,244,239,0.65);line-height:1.7;margin-bottom:1.25rem">Risk-level assessment from login anomalies, compliance status, access controls, and encryption.</p>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;color:rgba(246,244,239,0.5)">→ Breach risk score</div>
+          <div style="font-size:12px;color:rgba(246,244,239,0.5)">→ GDPR compliance</div>
+          <div style="font-size:12px;color:rgba(246,244,239,0.5)">→ Security recommendations</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Top hotels preview -->
+<section class="container" style="padding:4rem 2.5rem">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.5rem">
+    <div>
+      <div class="section-label">From your dataset</div>
+      <h2 class="section-title">Top rated hotels</h2>
+    </div>
+    <a href="pages/hotels.html" class="btn-ghost" style="font-size:13px;padding:8px 18px">View all →</a>
+  </div>
+  <div id="topHotelsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem"></div>
+</section>
+
+<footer class="footer">HospitAI — SPM Project © 2024 — Designing an AI Framework in Hospitality | 570 Hotels · 7,001 Reviews · New Delhi</footer>
+
+<script src="data/stats.js"></script>
+<script src="data/hotels.js"></script>
+<script>
+// Hero stats
+if(typeof STATS_DATA !== 'undefined') {
+  document.getElementById('hs1').textContent = STATS_DATA.total_hotels.toLocaleString();
+  document.getElementById('hs2').textContent = STATS_DATA.total_reviews.toLocaleString();
+  document.getElementById('hs3').textContent = STATS_DATA.avg_rating + '/10';
+}
+
+// Top hotels
+if(typeof HOTELS_DATA !== 'undefined') {
+  const top = HOTELS_DATA.filter(h => h.review_count >= 5).slice(0,6);
+  const grid = document.getElementById('topHotelsGrid');
+  grid.innerHTML = top.map(h => {
+    const pct = (h.avg_rating/10*100).toFixed(0);
+    const badge = h.avg_rating >= 9 ? 'badge-teal' : h.avg_rating >= 7 ? 'badge-amber' : 'badge-red';
+    return `<div style="background:var(--paper);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;cursor:pointer;transition:transform .2s,box-shadow .2s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='var(--shadow-lg)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px">
+        <div style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em">RANK #${h.rank}</div>
+        <span class="badge ${badge}">${h.avg_rating}/10</span>
+      </div>
+      <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:3px;line-height:1.3">${h.name.length>40?h.name.slice(0,40)+'…':h.name}</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:12px">${h.area_short}</div>
+      <div class="rating-bar">
+        <div class="rating-fill"><div class="rating-fill-inner" style="width:${pct}%"></div></div>
+        <span class="rating-num">${h.review_count} reviews</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Dashboard — HospitAI</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand"><div class="nav-brand-mark">H</div>HospitAI</div>
+  <div class="nav-links">
+    <a href="../index.html" class="nav-link">Home</a>
+    <a href="dashboard.html" class="nav-link active">Dashboard</a>
+    <a href="hotels.html" class="nav-link">Hotels</a>
+    <a href="analyse.html" class="nav-link">Analyse</a>
+    <a href="about.html" class="nav-link">About</a>
+  </div>
+  <a href="analyse.html" class="nav-cta">Run analysis</a>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <div class="section-label">Real dataset · 570 hotels · New Delhi</div>
+    <h1 class="section-title">Intelligence dashboard</h1>
+    <p class="section-sub">Live analytics from 7,001 hotel reviews across New Delhi</p>
+  </div>
+
+  <!-- Metrics strip -->
+  <div class="metrics-strip" id="metricsStrip">
+    <div class="metric-card gold">
+      <div class="metric-label">Total hotels</div>
+      <div class="metric-val" id="mHotels">570</div>
+      <div class="metric-sub">across New Delhi</div>
+    </div>
+    <div class="metric-card teal">
+      <div class="metric-label">Total reviews</div>
+      <div class="metric-val" id="mReviews">7,001</div>
+      <div class="metric-sub">verified guest reviews</div>
+    </div>
+    <div class="metric-card amber">
+      <div class="metric-label">Dataset avg rating</div>
+      <div class="metric-val" id="mAvg">—</div>
+      <div class="metric-sub">out of 10</div>
+    </div>
+    <div class="metric-card red">
+      <div class="metric-label">High-rated hotels</div>
+      <div class="metric-val" id="mHigh">—</div>
+      <div class="metric-sub">rated 8+ out of 10</div>
+    </div>
+  </div>
+
+  <!-- Charts row 1 -->
+  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:1.25rem;margin-bottom:1.25rem">
+
+    <div class="card">
+      <div class="card-title">Rating distribution — all 570 hotels</div>
+      <div class="chart-wrap" style="height:260px">
+        <canvas id="ratingDistChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Hotels by area</div>
+      <div class="chart-wrap" style="height:260px">
+        <canvas id="areaChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts row 2 -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;margin-bottom:1.25rem">
+
+    <div class="card">
+      <div class="card-title">Sentiment keyword breakdown</div>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="keywordChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Review quality split</div>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="reviewSplitChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Top areas by avg rating</div>
+      <div id="areaRatingList" style="display:flex;flex-direction:column;gap:8px;padding-top:4px"></div>
+    </div>
+
+  </div>
+
+  <!-- Top & Bottom tables -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem">
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="card-header" style="padding:1rem 1.25rem">
+        <span class="card-header-title">Top 10 hotels by rating</span>
+        <span class="badge badge-teal">Highest rated</span>
+      </div>
+      <div class="table-wrap">
+        <table id="topTable">
+          <thead><tr><th>#</th><th>Hotel</th><th>Area</th><th>Rating</th><th>Reviews</th></tr></thead>
+          <tbody id="topBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="card-header" style="padding:1rem 1.25rem">
+        <span class="card-header-title">Needs improvement</span>
+        <span class="badge badge-red">Lowest rated</span>
+      </div>
+      <div class="table-wrap">
+        <table id="bottomTable">
+          <thead><tr><th>#</th><th>Hotel</th><th>Area</th><th>Rating</th><th>Reviews</th></tr></thead>
+          <tbody id="bottomBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Analyses history -->
+  <div class="card" style="padding:0;overflow:hidden;margin-bottom:3rem">
+    <div class="card-header" style="padding:1rem 1.25rem">
+      <span class="card-header-title">Your AI analysis history</span>
+      <button class="btn-ghost" onclick="clearHistory()" style="font-size:12px;padding:5px 12px">Clear</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Hotel</th><th>Date</th><th>CX Score</th><th>Sustainability</th><th>Breach Risk</th><th>Grade</th></tr></thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+      <div id="historyEmpty" style="padding:2.5rem;text-align:center;font-size:13px;color:var(--muted)">
+        No AI analyses yet. <a href="analyse.html" style="color:var(--ink);font-weight:600">Run your first →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">HospitAI — SPM Project © 2024 — Designing an AI Framework in Hospitality</footer>
+
+<script src="../data/stats.js"></script>
+<script src="../data/hotels.js"></script>
+<script src="../js/ai.js"></script>
+<script>
+const INK = '#0D0D0B', MUTED = '#A8A69E', PAPER2 = '#EEEAE2';
+const GOLD = '#B8975A', TEAL = '#1A6B5C', RED = '#C0392B', AMBER = '#C57A1E';
+
+Chart.defaults.font.family = "'Epilogue', sans-serif";
+Chart.defaults.color = MUTED;
+
+function initDashboard() {
+  const hotels = HOTELS_DATA;
+
+  // Metrics
+  const avg = (hotels.reduce((s,h)=>s+h.avg_rating,0)/hotels.length).toFixed(1);
+  const high = hotels.filter(h=>h.avg_rating>=8).length;
+  document.getElementById('mAvg').textContent = avg;
+  document.getElementById('mHigh').textContent = high;
+
+  // Rating distribution chart
+  const buckets = {'1–2':0,'3–4':0,'5–6':0,'7–8':0,'9–10':0};
+  hotels.forEach(h => {
+    const r = h.avg_rating;
+    if(r<3) buckets['1–2']++;
+    else if(r<5) buckets['3–4']++;
+    else if(r<7) buckets['5–6']++;
+    else if(r<9) buckets['7–8']++;
+    else buckets['9–10']++;
+  });
+  new Chart(document.getElementById('ratingDistChart'), {
+    type:'bar',
+    data:{
+      labels: Object.keys(buckets),
+      datasets:[{
+        data: Object.values(buckets),
+        backgroundColor: ['#FDECEA','#FEF3E2','#F5EDD8','#E0F0EC','#1A6B5C'],
+        borderColor: [RED, AMBER, GOLD, TEAL, TEAL],
+        borderWidth: 1, borderRadius: 6
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{display:false}, tooltip:{callbacks:{label:ctx=>`${ctx.raw} hotels`}} },
+      scales:{
+        x:{grid:{display:false}, border:{display:false}},
+        y:{grid:{color:'rgba(0,0,0,0.05)'}, border:{display:false}, ticks:{stepSize:50}}
+      }
+    }
+  });
+
+  // Area chart
+  const areas = {};
+  hotels.forEach(h => { areas[h.area_short]=(areas[h.area_short]||0)+1; });
+  const topAreas = Object.entries(areas).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  new Chart(document.getElementById('areaChart'), {
+    type:'doughnut',
+    data:{
+      labels: topAreas.map(a=>a[0]),
+      datasets:[{
+        data: topAreas.map(a=>a[1]),
+        backgroundColor:[TEAL,'#D4AE71','#C0392B','#2563EB','#7C3AED','#D97706','#059669','#DC2626'],
+        borderWidth:2, borderColor:'var(--paper)'
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{position:'right',labels:{font:{size:11},boxWidth:12,padding:8}}}
+    }
+  });
+
+  // Keyword chart
+  const totals = {staff:0,clean:0,location:0,food:0};
+  hotels.forEach(h => { Object.keys(totals).forEach(k=>totals[k]+=h[k+'_mentions']||0); });
+  new Chart(document.getElementById('keywordChart'), {
+    type:'bar',
+    data:{
+      labels:['Staff/Service','Cleanliness','Location','Food'],
+      datasets:[{
+        data:Object.values(totals),
+        backgroundColor:[TEAL,GOLD,AMBER,RED],
+        borderRadius:6
+      }]
+    },
+    options:{
+      indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{x:{grid:{color:'rgba(0,0,0,0.05)'},border:{display:false}},y:{grid:{display:false},border:{display:false}}}
+    }
+  });
+
+  // Review split pie
+  const highR = hotels.reduce((s,h)=>s+h.high_reviews,0);
+  const midR  = hotels.reduce((s,h)=>s+h.mid_reviews,0);
+  const lowR  = hotels.reduce((s,h)=>s+h.low_reviews,0);
+  new Chart(document.getElementById('reviewSplitChart'), {
+    type:'pie',
+    data:{
+      labels:['High (8-10)','Mid (5-7)','Low (<5)'],
+      datasets:[{data:[highR,midR,lowR],backgroundColor:[TEAL,GOLD,RED],borderWidth:2,borderColor:'var(--paper)'}]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:12,padding:8}}}
+    }
+  });
+
+  // Area avg rating list
+  const areaAvg = {};
+  hotels.forEach(h => {
+    if(!areaAvg[h.area_short]) areaAvg[h.area_short]={sum:0,cnt:0};
+    areaAvg[h.area_short].sum+=h.avg_rating; areaAvg[h.area_short].cnt++;
+  });
+  const areaList = Object.entries(areaAvg).map(([a,v])=>({area:a,avg:(v.sum/v.cnt).toFixed(1)})).sort((a,b)=>b.avg-a.avg).slice(0,6);
+  document.getElementById('areaRatingList').innerHTML = areaList.map(a=>`
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+        <span style="font-weight:500;color:var(--ink)">${a.area}</span>
+        <span style="font-weight:600;color:var(--gold)">${a.avg}</span>
+      </div>
+      <div class="rating-fill" style="height:4px"><div class="rating-fill-inner" style="width:${(a.avg/10*100).toFixed(0)}%"></div></div>
+    </div>`).join('');
+
+  // Top / bottom tables
+  const sorted = [...hotels].sort((a,b)=>b.avg_rating-a.avg_rating);
+  const top10 = sorted.filter(h=>h.review_count>=3).slice(0,10);
+  const bot10 = sorted.filter(h=>h.review_count>=3).slice(-10).reverse();
+
+  function rowHtml(h, i) {
+    const b = h.avg_rating>=9?'badge-teal':h.avg_rating>=7?'badge-amber':'badge-red';
+    return `<tr>
+      <td style="color:var(--muted);font-weight:600">${i+1}</td>
+      <td class="td-name">${h.name.length>36?h.name.slice(0,36)+'…':h.name}</td>
+      <td style="font-size:12px;color:var(--muted)">${h.area_short}</td>
+      <td><span class="badge ${b}">${h.avg_rating}</span></td>
+      <td style="color:var(--muted)">${h.review_count}</td>
+    </tr>`;
+  }
+  document.getElementById('topBody').innerHTML = top10.map((h,i)=>rowHtml(h,i)).join('');
+  document.getElementById('bottomBody').innerHTML = bot10.map((h,i)=>rowHtml(h,i)).join('');
+
+  // History
+  renderHistory();
+}
+
+function renderHistory() {
+  const h = getHistory();
+  const tbody = document.getElementById('historyBody');
+  const empty = document.getElementById('historyEmpty');
+  if(h.length===0){ tbody.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  tbody.innerHTML = h.map(r=>`<tr>
+    <td style="font-weight:500">${r.name}</td>
+    <td style="color:var(--muted)">${r.date}</td>
+    <td><span class="badge ${r.cx_score>=75?'badge-teal':r.cx_score>=50?'badge-amber':'badge-red'}">${r.cx_score}</span></td>
+    <td><span class="badge ${r.sus_score>=75?'badge-teal':r.sus_score>=50?'badge-amber':'badge-red'}">${r.sus_score}</span></td>
+    <td><span class="badge ${badgeClass(r.sec_risk)}">${r.sec_risk||'—'}</span></td>
+    <td><span class="badge ${badgeClass(r.overall_grade)}" style="font-weight:700;font-size:13px">${r.overall_grade||'—'}</span></td>
+  </tr>`).join('');
+}
+
+function clearHistory() {
+  if(confirm('Clear all history?')){ localStorage.removeItem('hospitai_history'); renderHistory(); }
+}
+
+initDashboard();
+</script>
+</body>
+</html>

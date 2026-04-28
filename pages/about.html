@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>About — HospitAI</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand"><div class="nav-brand-mark">H</div>HospitAI</div>
+  <div class="nav-links">
+    <a href="../index.html" class="nav-link">Home</a>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+    <a href="hotels.html" class="nav-link">Hotels</a>
+    <a href="analyse.html" class="nav-link">Analyse</a>
+    <a href="about.html" class="nav-link active">About</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <div class="section-label">SPM Research Project 2024</div>
+    <h1 class="section-title">About this project</h1>
+  </div>
+  <div class="about-prose">
+    <p style="font-size:17px;font-style:italic;color:var(--muted);line-height:1.8;margin-bottom:2rem;font-family:var(--font-display)">
+      Designing an AI Framework in Hospitality: Enhancing Customer Experience, Promoting Sustainability, and Mitigating Data Breaches.
+    </p>
+
+    <h2>Research objectives</h2>
+    <p>This project investigates how an AI-powered analytical framework can simultaneously address three critical challenges in the modern hospitality industry.</p>
+    <ul>
+      <li>Improve guest satisfaction through AI-driven service intelligence and sentiment analysis</li>
+      <li>Promote environmental sustainability via predictive analytics on energy and waste data</li>
+      <li>Prevent data breaches through risk scoring, compliance assessment, and security recommendations</li>
+    </ul>
+
+    <h2>Dataset</h2>
+    <p>The project uses a real dataset of <strong>7,001 hotel reviews</strong> across <strong>570 hotels</strong> in New Delhi, India. Reviews include guest ratings (out of 10), review text, location, and review date — spanning 2021 to 2023.</p>
+
+    <h2>The AI framework</h2>
+    <table class="fw-table">
+      <thead><tr><th>Pillar</th><th>Key inputs</th><th>Output</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Customer Experience</strong></td><td>Rating, complaints, response time, review sentiment, keyword analysis</td><td>CX Score (0–100) + level badge + improvement recommendations</td></tr>
+        <tr><td><strong>Sustainability</strong></td><td>Energy (kWh), water (L/room), waste (kg), recycling program, renewables</td><td>Sustainability Index (0–100) + green gap analysis</td></tr>
+        <tr><td><strong>Data Breach Prevention</strong></td><td>Failed logins, staff access count, audit recency, encryption status, GDPR</td><td>Breach Risk Level (Low/Medium/High/Critical) + security recommendations</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Technology stack</h2>
+    <table class="fw-table">
+      <thead><tr><th>Component</th><th>Technology</th></tr></thead>
+      <tbody>
+        <tr><td>Frontend</td><td>HTML5, CSS3, Vanilla JavaScript</td></tr>
+        <tr><td>Charts</td><td>Chart.js 4.4</td></tr>
+        <tr><td>AI model</td><td>Claude Sonnet (Anthropic API — real-time predictions)</td></tr>
+        <tr><td>Dataset</td><td>hotel_reviews.csv — 570 hotels, 7,001 reviews, New Delhi</td></tr>
+        <tr><td>Storage</td><td>Browser localStorage (analysis history)</td></tr>
+        <tr><td>Fonts</td><td>Playfair Display + Epilogue (Google Fonts)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>File structure</h2>
+    <ul>
+      <li><code>index.html</code> — Home / landing page</li>
+      <li><code>pages/dashboard.html</code> — Analytics dashboard with charts</li>
+      <li><code>pages/hotels.html</code> — Searchable hotel explorer (570 hotels)</li>
+      <li><code>pages/analyse.html</code> — Custom hotel AI analysis form</li>
+      <li><code>pages/about.html</code> — This page</li>
+      <li><code>css/style.css</code> — Complete stylesheet</li>
+      <li><code>js/ai.js</code> — AI engine: API calls, prompt building, helpers</li>
+      <li><code>data/hotels.js</code> — Processed dataset (570 hotels as JS array)</li>
+      <li><code>data/stats.js</code> — Aggregated dataset statistics</li>
+    </ul>
+
+    <h2>How to use for your SPM report</h2>
+    <p>Run the analysis on multiple hotels from the dataset (Hotels page → View → Analyse with AI) and compare results. Also run the custom analysis (Analyse page) with your own hotel data inputs. Screenshot results and use them as findings in your report. The Dashboard charts serve as data visualisation for your methodology section.</p>
+
+    <div style="margin-top:2.5rem;padding:1.5rem;background:var(--paper2);border:1px solid var(--border);border-radius:var(--radius-lg)">
+      <p style="font-size:13px;color:var(--muted);margin:0;line-height:1.7"><strong style="color:var(--ink)">SPM Project 2024</strong> — Designing an AI Framework in Hospitality: Enhancing Customer Experience, Promoting Sustainability, and Mitigating Data Breaches. © 2024. All rights reserved.</p>
+    </div>
+  </div>
+  <div style="padding-bottom:4rem"></div>
+</div>
+
+<footer class="footer">HospitAI — SPM Project © 2024 — Designing an AI Framework in Hospitality</footer>
+</body>
+</html>

@@ -1,0 +1,1 @@
+const STATS_DATA = {"total_hotels": 570, "total_reviews": 7001, "avg_rating": 6.7, "top_areas": [["South Delhi", 111], ["Paharganj", 98], ["South West", 66], ["Mahipalpur", 44], ["Karol bagh", 35], ["West Delhi", 21], ["East Delhi", 19], ["New Delhi", 18]]};

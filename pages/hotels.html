@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Hotels — HospitAI</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand"><div class="nav-brand-mark">H</div>HospitAI</div>
+  <div class="nav-links">
+    <a href="../index.html" class="nav-link">Home</a>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+    <a href="hotels.html" class="nav-link active">Hotels</a>
+    <a href="analyse.html" class="nav-link">Analyse</a>
+    <a href="about.html" class="nav-link">About</a>
+  </div>
+  <a href="analyse.html" class="nav-cta">Run analysis</a>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <div class="section-label">Dataset explorer</div>
+    <h1 class="section-title">570 hotels in New Delhi</h1>
+    <p class="section-sub">Browse, search, filter, and run AI analysis on any hotel from the dataset.</p>
+  </div>
+
+  <!-- Filter bar -->
+  <div class="filter-bar">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search by hotel name or area..." oninput="filterHotels()"/>
+    </div>
+    <select class="filter-select" id="areaFilter" onchange="filterHotels()">
+      <option value="">All areas</option>
+    </select>
+    <select class="filter-select" id="ratingFilter" onchange="filterHotels()">
+      <option value="">All ratings</option>
+      <option value="9">9–10 Excellent</option>
+      <option value="7">7–8 Good</option>
+      <option value="5">5–6 Average</option>
+      <option value="1">Below 5</option>
+    </select>
+    <select class="filter-select" id="sortFilter" onchange="filterHotels()">
+      <option value="rating">Sort: Highest rated</option>
+      <option value="reviews">Sort: Most reviewed</option>
+      <option value="name">Sort: Name A–Z</option>
+      <option value="low">Sort: Lowest rated</option>
+    </select>
+  </div>
+
+  <div style="font-size:12px;color:var(--muted);margin-bottom:1rem" id="resultCount"></div>
+
+  <!-- Hotels table -->
+  <div class="card" style="padding:0;overflow:hidden;margin-bottom:3rem">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Hotel</th>
+            <th>Area</th>
+            <th>Avg rating</th>
+            <th>Reviews</th>
+            <th>Sentiment</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="hotelsBody"></tbody>
+      </table>
+    </div>
+    <div id="noResults" style="display:none;padding:3rem;text-align:center;font-size:14px;color:var(--muted)">No hotels match your search.</div>
+    <div style="padding:1rem 1.25rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+      <button class="btn-ghost" id="prevBtn" onclick="changePage(-1)" style="font-size:13px;padding:7px 16px">← Previous</button>
+      <span style="font-size:13px;color:var(--muted)" id="pageInfo"></span>
+      <button class="btn-ghost" id="nextBtn" onclick="changePage(1)" style="font-size:13px;padding:7px 16px">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hotel detail modal -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+  <div class="modal" id="hotelModal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="mName">—</div>
+        <div class="modal-subtitle" id="mArea">—</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-score-row">
+        <div class="modal-score-card">
+          <div class="modal-score-big" id="mRating" style="color:var(--gold)">—</div>
+          <div class="modal-score-lbl">Avg rating /10</div>
+        </div>
+        <div class="modal-score-card">
+          <div class="modal-score-big" id="mReviews" style="color:var(--teal)">—</div>
+          <div class="modal-score-lbl">Total reviews</div>
+        </div>
+        <div class="modal-score-card">
+          <div class="modal-score-big" id="mSentiment" style="color:var(--amber)">—</div>
+          <div class="modal-score-lbl">Sentiment %</div>
+        </div>
+      </div>
+
+      <!-- Keyword breakdown -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.25rem">
+        <div style="background:var(--paper2);border-radius:var(--radius);padding:.75rem;text-align:center">
+          <div style="font-size:18px;font-weight:700;color:var(--teal)" id="mStaff">—</div>
+          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Staff</div>
+        </div>
+        <div style="background:var(--paper2);border-radius:var(--radius);padding:.75rem;text-align:center">
+          <div style="font-size:18px;font-weight:700;color:var(--gold)" id="mClean">—</div>
+          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Clean</div>
+        </div>
+        <div style="background:var(--paper2);border-radius:var(--radius);padding:.75rem;text-align:center">
+          <div style="font-size:18px;font-weight:700;color:var(--amber)" id="mLoc">—</div>
+          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Location</div>
+        </div>
+        <div style="background:var(--paper2);border-radius:var(--radius);padding:.75rem;text-align:center">
+          <div style="font-size:18px;font-weight:700;color:var(--red)" id="mFood">—</div>
+          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Food</div>
+        </div>
+      </div>
+
+      <!-- Sample reviews -->
+      <div class="card-title">Sample reviews</div>
+      <div class="reviews-list" id="mReviewsList"></div>
+
+      <!-- AI Analysis -->
+      <div class="ai-section">
+        <div class="ai-section-title">AI-powered analysis</div>
+        <div id="aiContent">
+          <button class="btn-ai" id="aiBtn" onclick="runHotelAI()">Analyse with AI →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">HospitAI — SPM Project © 2024 — Designing an AI Framework in Hospitality</footer>
+
+<script src="../data/hotels.js"></script>
+<script src="../js/ai.js"></script>
+<script>
+let filtered = [], currentPage = 1, perPage = 20, currentHotel = null;
+
+function init() {
+  // Populate area filter
+  const areas = [...new Set(HOTELS_DATA.map(h=>h.area_short))].sort();
+  const sel = document.getElementById('areaFilter');
+  areas.forEach(a=>{ const o=document.createElement('option'); o.value=a; o.textContent=a; sel.appendChild(o); });
+  filterHotels();
+}
+
+function filterHotels() {
+  const q   = document.getElementById('searchInput').value.toLowerCase();
+  const area= document.getElementById('areaFilter').value;
+  const rat = document.getElementById('ratingFilter').value;
+  const srt = document.getElementById('sortFilter').value;
+
+  filtered = HOTELS_DATA.filter(h => {
+    if(q && !h.name.toLowerCase().includes(q) && !h.area.toLowerCase().includes(q)) return false;
+    if(area && h.area_short !== area) return false;
+    if(rat) {
+      const r = parseFloat(rat);
+      if(rat==='1' && h.avg_rating >= 5) return false;
+      if(rat!=='1' && (h.avg_rating < r || h.avg_rating >= r+2)) return false;
+    }
+    return true;
+  });
+
+  filtered.sort((a,b)=>{
+    if(srt==='reviews') return b.review_count-a.review_count;
+    if(srt==='name') return a.name.localeCompare(b.name);
+    if(srt==='low') return a.avg_rating-b.avg_rating;
+    return b.avg_rating-a.avg_rating;
+  });
+
+  currentPage = 1;
+  renderTable();
+}
+
+function renderTable() {
+  const start = (currentPage-1)*perPage;
+  const page  = filtered.slice(start, start+perPage);
+  const total = filtered.length;
+  const pages = Math.ceil(total/perPage);
+
+  document.getElementById('resultCount').textContent = `Showing ${Math.min(start+1,total)}–${Math.min(start+perPage,total)} of ${total} hotels`;
+  document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${pages}`;
+  document.getElementById('prevBtn').disabled = currentPage<=1;
+  document.getElementById('nextBtn').disabled = currentPage>=pages;
+  document.getElementById('noResults').style.display = total===0?'block':'none';
+
+  const tbody = document.getElementById('hotelsBody');
+  tbody.innerHTML = page.map(h => {
+    const b = h.avg_rating>=9?'badge-teal':h.avg_rating>=7?'badge-amber':'badge-red';
+    const sb = h.sentiment_score>=80?'badge-teal':h.sentiment_score>=60?'badge-amber':'badge-red';
+    const pct = (h.avg_rating/10*100).toFixed(0);
+    return `<tr>
+      <td style="color:var(--muted);font-weight:600;font-size:12px">#${h.rank}</td>
+      <td class="td-name" style="max-width:240px">
+        <span style="font-weight:500;color:var(--ink)">${h.name.length>42?h.name.slice(0,42)+'…':h.name}</span>
+        <span>${h.latest_date}</span>
+      </td>
+      <td style="font-size:12px;color:var(--muted);white-space:nowrap">${h.area_short}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px;min-width:120px">
+          <div class="rating-fill" style="width:70px"><div class="rating-fill-inner" style="width:${pct}%"></div></div>
+          <span class="badge ${b}" style="font-size:10px;padding:2px 7px">${h.avg_rating}</span>
+        </div>
+      </td>
+      <td style="font-size:13px;color:var(--muted)">${h.review_count}</td>
+      <td><span class="badge ${sb}">${h.sentiment_score}%</span></td>
+      <td><button onclick="openModal(${h.id})" style="background:var(--paper2);border:1px solid var(--border2);border-radius:var(--radius);padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;color:var(--ink);transition:background .15s" onmouseover="this.style.background='var(--paper3)'" onmouseout="this.style.background='var(--paper2)'">View →</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function changePage(dir) {
+  const pages = Math.ceil(filtered.length/perPage);
+  currentPage = Math.max(1, Math.min(currentPage+dir, pages));
+  renderTable();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function openModal(id) {
+  currentHotel = HOTELS_DATA.find(h=>h.id===id);
+  if(!currentHotel) return;
+  const h = currentHotel;
+  document.getElementById('mName').textContent = h.name;
+  document.getElementById('mArea').textContent = h.area;
+  document.getElementById('mRating').textContent = h.avg_rating;
+  document.getElementById('mReviews').textContent = h.review_count;
+  document.getElementById('mSentiment').textContent = h.sentiment_score+'%';
+  document.getElementById('mStaff').textContent = h.staff_mentions;
+  document.getElementById('mClean').textContent = h.clean_mentions;
+  document.getElementById('mLoc').textContent = h.loc_mentions;
+  document.getElementById('mFood').textContent = h.food_mentions;
+  document.getElementById('mReviewsList').innerHTML = h.sample_reviews.map((r,i)=>
+    `<div class="review-item"><strong>${h.top_attrs[i]||'Review '+(i+1)}</strong>${r}</div>`).join('');
+  document.getElementById('aiContent').innerHTML = `<button class="btn-ai" id="aiBtn" onclick="runHotelAI()">Analyse with AI →</button>`;
+  document.getElementById('modalBackdrop').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(e) {
+  if(e && e.target!==document.getElementById('modalBackdrop') && !e.target.classList.contains('modal-close')) return;
+  document.getElementById('modalBackdrop').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+async function runHotelAI() {
+  if(!currentHotel) return;
+  const btn = document.getElementById('aiBtn');
+  if(btn) btn.disabled=true;
+  document.getElementById('aiContent').innerHTML = `<div class="ai-loading"><div class="spinner"></div><span>Analysing ${currentHotel.name}…</span></div>`;
+  try {
+    const r = await analyseHotelFromDataset(currentHotel);
+    const cxB  = r.cx_score>=75?'badge-teal':r.cx_score>=50?'badge-amber':'badge-red';
+    const susB = r.sus_score>=75?'badge-teal':r.sus_score>=50?'badge-amber':'badge-red';
+    const secB = badgeClass(r.sec_risk);
+    const gB   = badgeClass(r.overall_grade);
+    document.getElementById('aiContent').innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem">
+        <div style="background:var(--paper2);border-radius:var(--radius);padding:.75rem;text-align:center">
+          <div style="font-size:1.6rem;font-weight:700;font-family:var(--font-display);color:var(--ink)">${r.cx_score}</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px">CX Score</div>
+          <span class="badge ${cxB}" style="margin-top:4px">${r.cx_level}</span>
+        </div>
+        <div style="background:var(--paper2);border-radius:var(--radius);padding:.75rem;text-align:center">
+          <div style="font-size:1.6rem;font-weight:700;font-family:var(--font-display);color:var(--ink)">${r.sus_score}</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px">Sustainability</div>
+          <span class="badge ${susB}" style="margin-top:4px">${r.sus_level}</span>
+        </div>
+        <div style="background:var(--paper2);border-radius:var(--radius);padding:.75rem;text-align:center">
+          <div style="font-size:1.6rem;font-weight:700;font-family:var(--font-display);color:var(--ink)">${r.sec_score}</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px">Breach Risk</div>
+          <span class="badge ${secB}" style="margin-top:4px">${r.sec_risk}</span>
+        </div>
+      </div>
+      <div style="margin-bottom:.75rem">
+        <span style="font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em">Overall grade — </span>
+        <span class="badge ${gB}" style="font-size:13px;font-weight:700">${r.overall_grade}</span>
+      </div>
+      ${r.cx_insight?`<div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:.75rem">${r.cx_insight}</div>`:''}
+      <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--gold);margin-bottom:.5rem">Recommendations</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        ${(r.recommendations||[]).map((rec,i)=>`<div style="display:flex;gap:8px;font-size:12px;color:var(--muted)"><span style="font-weight:700;color:var(--gold);min-width:14px">${i+1}.</span><span>${rec}</span></div>`).join('')}
+      </div>`;
+  } catch(err) {
+    document.getElementById('aiContent').innerHTML = `<div style="font-size:13px;color:var(--red)">Analysis failed: ${err.message}</div><button class="btn-ai" onclick="runHotelAI()" style="margin-top:8px">Retry</button>`;
+  }
+}
+
+init();
+</script>
+</body>
+</html>
